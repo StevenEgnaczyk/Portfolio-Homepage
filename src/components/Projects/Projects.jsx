@@ -148,6 +148,12 @@ const projectsData = [
       require('../../assets/Projects/Infinigrams/Infinigrams_3.png'),
       require('../../assets/Projects/Infinigrams/Infinigrams_4.png'),
     ],
+    imageDescriptions: [
+      'Partially solved nonogram with filled squares and X marks below numbered clues.',
+      'Random puzzle setup for a 10 by 15 grid on medium difficulty with the seed harbor.',
+      'Photo import showing the Ohio State seal beside its nonogram preview.',
+      'Completed Ohio State puzzle with the solution highlighted in green by Auto Solve.',
+    ],
     githubLink: 'https://github.com/StevenEgnaczyk/infinigrams',
     demoLink: 'https://stevenegnaczyk.github.io/infinigrams',
     dates: { start: new Date(2025, 1), end: 'Present' },
