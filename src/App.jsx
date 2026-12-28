@@ -21,7 +21,7 @@ function Analytics() {
       : routePath === '/locked-in'
         ? 'LockedIn | Steven Egnaczyk'
         : routePath === '/'
-          ? 'Steven Egnaczyk — Associate Product Manager'
+          ? 'Steven Egnaczyk — Associate Product Manager at Insurify'
           : 'Page not found | Steven Egnaczyk';
     document.title = title;
     ReactGA.send({ hitType: 'pageview', page: pathname, title });

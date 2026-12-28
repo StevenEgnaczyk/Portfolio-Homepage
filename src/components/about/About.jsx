@@ -8,17 +8,17 @@ const About = () => {
       <div className="container about__layout">
         <div className="about__intro">
           <p className="section-label">about</p>
-          <h2 className="section-heading">Helping build out core product at Insurify</h2>
+          <h2 className="section-heading">From software engineering to product management</h2>
           <p className="about__copy">
-            Currently, I'm an Associate Product Manager at Insurify in Boston, working
-            closely with engineering across agency and carrier products. 
-            I help define what to build next by working with stakeholders, running experiments,
-            and translating insights into clear product priorities.
+            At Insurify, I work with designers and engineers to make insurance quotes more accurate
+            and resolve payment issues. I use SQL, experiments, and support tickets to decide
+            what to fix and measure whether it worked.
           </p>
           <p className="about__copy about__copy--secondary">
-            Before that I was a Data Analyst at Vanguard and taught computer science
-            at The Ohio State University while finishing my MS. Outside of work I build
-            side projects and used to publish CS lectures on YouTube as NullPointerException.
+            I started in software engineering, then worked on mortgage data at Vanguard while
+            teaching computer science and earning my master’s at Ohio State. Outside work,
+            I build browser games and data tools. I also published computer science lectures
+            on YouTube as NullPointerException.
           </p>
         </div>
 

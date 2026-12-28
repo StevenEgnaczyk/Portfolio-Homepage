@@ -24,8 +24,7 @@ const Header = () => {
         <h1 className="hero__name">Steven Egnaczyk</h1>
         <p className="hero__title">Associate Product Manager @ Insurify</p>
         <p className="hero__lede">
-          Partnering with design &amp; engineering to ship
-          <span className="hero__lede-focus">integrations · agency · service</span>
+          I build tools that help insurance agents compare quotes and customers manage their policies.
         </p>
         <ContactButtons />
         <div className="hero__social">

@@ -10,19 +10,17 @@ const roles = [
     team: 'Boston, MA',
     period: 'Jun 2025 – Present',
     current: true,
-    summary: 'Insurance aggregator · $600M Series B',
+    summary: 'Insurance marketplace · $100M Series B',
     technologies: [
-      'SQL', 'Mode', 'Hex', 'MixPanel', 'Figma', 'Growthbook',
+      'SQL', 'Mode', 'Hex', 'Mixpanel', 'Figma', 'GrowthBook',
       'Datadog', 'Salesforce', 'Python', 'Asana',
     ],
     highlights: [
-      'Scoped and led an end-to-end AI voice agent POC to automate 100% of inbound customer service calls, enabling self-serve workflows for reinstatements, ID card delivery, and payment collection.',
-      'Drove execution of a suite of agency-facing features, including automated carrier-portal RC3 scrapers, dynamic reshopping, and an LLM-powered chatbot, resulting in 33% QoQ agency sales growth and a 10% conversion lift.',
-      'Defined requirements and oversaw rollout of a contextual multi-arm bandit traffic routing system, dynamically allocating lead volume across purchase channels for 80,000 monthly users to maximize sale conversion efficiency.',
-      'Owned QA strategy and execution across 100+ insurance API integrations, improving price accuracy and quoting success rate by 10%, recovering an estimated $1.5M in otherwise lost sales.',
-      'Designed and shipped a self-healing VIN selection system that automatically surfaces optimal vehicle data at RC1 based on historical provider quoting patterns, reducing vehicle-related error rates by 80% in pilot.',
-      'Served as the primary PM for carrier partnership integrations, managing end-to-end requests across migration, filter rule updates, and traffic toggling for 100+ carrier relationships including Allstate and National General.',
-      'Owned technical servicing for Insurify Car, using Datadog to triage payment and integration errors, driving ticket rate down from 10% to 3% through systematic root cause analysis and coordinated fixes with engineering.',
+      'Led the launch of tools that help agents compare new quotes, automate carrier portal tasks, and answer questions with an AI chatbot. Agency sales grew 33% quarter over quarter and conversion rose 10%.',
+      'Led testing across 100+ insurance API integrations, improving quote accuracy and success rates by 10% and recovering an estimated $1.5M in sales.',
+      'Designed and shipped a system that uses past quotes to select vehicle identification numbers. Vehicle-related errors fell 80% in the pilot.',
+      'Cut the Insurify Car support ticket rate from 10% to 3% by tracing payment and integration errors in Datadog and working with engineers to fix them.',
+      'Led an AI voice agent prototype for inbound service calls so customers could reinstate policies, request ID cards, and make payments by phone.',
     ],
   },
   {
@@ -65,9 +63,8 @@ const roles = [
     summary: 'Enterprise data processing',
     technologies: ['Java', 'Python', 'Oracle', 'Amazon S3', 'SharePoint', 'Git', 'Jenkins'],
     highlights: [
-      'Updated the Metadata importer to extract data from Excel and Oracle RDBMS, improving data integration.',
-      'Implemented file storage enhancements, migrating storage to a database, reducing infrastructure costs and eliminating the need for a dedicated import server to support the company’s transition to cloud-based architecture.',
-      'Extended importer capabilities by adding support for data sources including Amazon S3, SharePoint, and Git.',
+      'Moved file storage into a database, eliminating a dedicated import server and reducing infrastructure costs.',
+      'Extended the metadata importer to read from Amazon S3, SharePoint, and Git, and improved data extraction from Excel and Oracle databases.',
     ],
   },
   {
@@ -80,9 +77,9 @@ const roles = [
     summary: 'Healthcare technology',
     technologies: ['Bootstrap', 'SQL', 'jQuery', 'APIs'],
     highlights: [
-      'Full-stack developed an internal website for 2,500+ end-users using Bootstrap, SQL, jQuery, and various APIs to improve user experience and streamline internal processes, resulting in ~$250,000 in annual savings.',
-      'Presented work biweekly to senior leadership in a “shark-tank” format through live demos and presentations.',
-      'Integrated financial forecasting, enabling the company to track project costs and improve budget management.',
+      'Built an internal web app for 2,500+ users that saved an estimated $250,000 a year.',
+      'Added financial forecasting so teams could track project costs and plan budgets.',
+      'Demoed the product to senior leaders every two weeks.',
     ],
   },
   {
@@ -93,11 +90,11 @@ const roles = [
     team: 'Columbus, OH',
     period: 'May 2022 – Aug 2022',
     summary: 'College of Materials Science',
-    technologies: ['TensorFlow', 'Python', 'Deep Learning', 'Dream3D', 'GANs'],
+    technologies: ['TensorFlow', 'Python', 'Deep Learning', 'DREAM.3D', 'GANs'],
     highlights: [
       'Applied TensorFlow and deep learning to model crystallographic symmetries within synthetic microstructures.',
       'Enhanced the architecture of a Wasserstein Generative Adversarial Network to handle higher-dimensional data.',
-      'Streamlined synthetic data generation by developing an efficient pipeline using Dream3D and Python, enabling the creation of 10,000+ unique microstructure slices for network training.',
+      'Streamlined synthetic data generation by developing an efficient pipeline using DREAM.3D and Python, enabling the creation of 10,000+ unique microstructure slices for network training.',
     ],
   },
 ]
