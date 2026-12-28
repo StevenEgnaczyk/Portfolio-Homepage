@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import './Projects.css'
 
 const projectsData = [
@@ -227,7 +227,15 @@ const formatDate = (date) => {
     : 'Present'
 }
 
-const Project = ({ project }) => {
+const projectDates = ({ start, end }) =>
+  [...new Set([formatDate(start), formatDate(end)])].join(' – ')
+
+const ProjectDialog = ({ project, onClose }) => {
+  const dialog = useRef(null)
+  useEffect(() => {
+    dialog.current.showModal()
+  }, [])
+
   const [currentSlide, setCurrentSlide] = useState(0)
   const [failedSlides, setFailedSlides] = useState([])
 
@@ -245,109 +253,118 @@ const Project = ({ project }) => {
   }
 
   return (
+    <dialog
+      className="project-dialog"
+      ref={dialog}
+      aria-labelledby="project-detail-title"
+      onClose={onClose}
+      onKeyDown={handleCarouselKeyDown}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialog.current.close()
+      }}
+    >
+      <div className="project-dialog__content">
+        <button type="button" className="project-dialog__close" onClick={() => dialog.current.close()}>
+          Close ×
+        </button>
+        <div className="project__media" role="group" aria-label={`${project.title} screenshots`}>
+          <div className="project__frame">
+            {failedSlides.includes(currentSlide) ? (
+              <p className="project__unavailable">Screenshot unavailable</p>
+            ) : (
+              <img
+                key={currentSlide}
+                src={project.images[currentSlide]}
+                alt={project.imageDescriptions?.[currentSlide] || project.title}
+                className="project__img"
+                decoding="async"
+                onError={() => setFailedSlides((slides) => [...slides, currentSlide])}
+              />
+            )}
+          </div>
+          {project.images.length > 1 && (
+            <div className="project__controls">
+              <button type="button" className="project__nav" onClick={prevSlide} aria-label="Previous image">
+                ‹
+              </button>
+              <span className="project__count" aria-live="polite" aria-atomic="true">
+                {currentSlide + 1} / {project.images.length}
+              </span>
+              <button type="button" className="project__nav" onClick={nextSlide} aria-label="Next image">
+                ›
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="project__body">
+          <header className="project__meta">
+            <h3 id="project-detail-title" className="project__title">{project.title}</h3>
+            <p className="project__dates">
+              {projectDates(project.dates)}
+            </p>
+          </header>
+          <p className="project__description">{project.description}</p>
+          <div className="project__tags">
+            {project.tags.map((tag) => (
+              <span key={tag} className={`tag ${tag.toLowerCase().replace(/\s+/g, '-')}-tag`}>
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="project__actions">
+            {project.githubLink && (
+              <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
+                {project.githubLabel || 'GitHub'}
+              </a>
+            )}
+            {project.demoLink && (
+              project.demoLink.startsWith('http') ? (
+                <a href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                  {project.demoLabel || 'Live demo'}
+                </a>
+              ) : (
+                <a href={project.demoLink}>
+                  {project.demoLabel || 'Live demo'}
+                </a>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
+const ProjectCard = ({ project, onOpen }) => {
+  const [failed, setFailed] = useState(false)
+  return (
     <article className="project">
-      <div className="project__media" role="group" aria-label={`${project.title} screenshots`}>
-        {failedSlides.includes(currentSlide) ? (
+      <h3 className="project__title">
+        <button type="button" aria-haspopup="dialog" onClick={onOpen}>
+          {project.title} <span aria-hidden="true">↗</span>
+        </button>
+      </h3>
+      <div className="project__frame">
+        {failed ? (
           <p className="project__unavailable">Screenshot unavailable</p>
         ) : (
-          <img
-            key={currentSlide}
-            src={project.images[currentSlide]}
-            alt={project.imageDescriptions?.[currentSlide] || project.title}
-            className="project__img"
-            loading="lazy"
-            decoding="async"
-            onError={() => setFailedSlides((slides) => [...slides, currentSlide])}
-          />
-        )}
-        {project.images.length > 1 && (
-          <div className="project__controls">
-            <button type="button" className="project__nav" onClick={prevSlide} onKeyDown={handleCarouselKeyDown} aria-label="Previous image">
-              ‹
-            </button>
-            <span className="project__count" aria-live="polite" aria-atomic="true">
-              {currentSlide + 1} / {project.images.length}
-            </span>
-            <button type="button" className="project__nav" onClick={nextSlide} onKeyDown={handleCarouselKeyDown} aria-label="Next image">
-              ›
-            </button>
-          </div>
+          <img className="project__img" src={project.images[0]} alt={project.imageDescriptions[0]}
+            loading="lazy" decoding="async" onError={() => setFailed(true)} />
         )}
       </div>
-
-      <div className="project__body">
-        <header className="project__meta">
-          <h3 className="project__title">{project.title}</h3>
-          <p className="project__dates">
-            {formatDate(project.dates.start)} – {formatDate(project.dates.end)}
-          </p>
-        </header>
-        <p className="project__description">{project.description}</p>
-        <div className="project__tags">
-          {project.tags.map((tag) => (
-            <span key={tag} className={`tag ${tag.toLowerCase().replace(/\s+/g, '-')}-tag`}>
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div className="project__actions">
-          {project.githubLink && (
-            <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
-              {project.githubLabel || 'GitHub'}
-            </a>
-          )}
-          {project.demoLink && (
-            project.demoLink.startsWith('http') ? (
-              <a href={project.demoLink} target="_blank" rel="noopener noreferrer">
-                {project.demoLabel || 'Live demo'}
-              </a>
-            ) : (
-              <a href={project.demoLink}>
-                {project.demoLabel || 'Live demo'}
-              </a>
-            )
-          )}
-        </div>
-      </div>
+      <p className="project__dates">{projectDates(project.dates)}</p>
+      <p className="project__description">{project.description}</p>
     </article>
   )
 }
 
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [currentPage, setCurrentPage] = useState(1)
-  const [projectsPerPage, setProjectsPerPage] = useState(() =>
-    window.innerWidth > 800 ? 5 : 4
-  )
-
-  useEffect(() => {
-    const updateProjectsPerPage = () => {
-      setProjectsPerPage(window.innerWidth > 800 ? 5 : 4)
-    }
-    updateProjectsPerPage()
-    window.addEventListener('resize', updateProjectsPerPage)
-    return () => window.removeEventListener('resize', updateProjectsPerPage)
-  }, [])
-
-  const handleTabChange = (category) => {
-    setSelectedCategory(category)
-    setCurrentPage(1)
-  }
-
+  const [activeProject, setActiveProject] = useState(null)
   const filteredProjects = projectsData.filter(
     (project) => selectedCategory === 'all' || project.category === selectedCategory
   )
-
-  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / projectsPerPage))
-  const visiblePage = Math.min(currentPage, totalPages)
-  const indexOfLastProject = visiblePage * projectsPerPage
-  const indexOfFirstProject = indexOfLastProject - projectsPerPage
-  const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject)
-
-  // A resize can remove the last page. Clamp before slicing so projects never disappear.
-  useEffect(() => {
-    setCurrentPage((page) => Math.min(page, totalPages))
-  }, [totalPages])
 
   return (
     <section id="projects" className="projects-section">
@@ -361,7 +378,7 @@ const Projects = () => {
               type="button"
               aria-pressed={selectedCategory === cat.id}
               className={`project-tab ${selectedCategory === cat.id ? 'is-active' : ''}`}
-              onClick={() => handleTabChange(cat.id)}
+              onClick={() => setSelectedCategory(cat.id)}
             >
               {cat.label}
             </button>
@@ -369,31 +386,13 @@ const Projects = () => {
         </div>
 
         <div className="projects">
-          {currentProjects.map((project) => (
-            <Project key={project.title} project={project} />
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} onOpen={() => setActiveProject(project)} />
           ))}
         </div>
 
-        {totalPages > 1 && (
-          <nav className="pagination" aria-label="Project pages">
-            <button
-              type="button"
-              onClick={() => setCurrentPage(visiblePage - 1)}
-              disabled={visiblePage === 1}
-            >
-              Previous
-            </button>
-            <span aria-live="polite" aria-atomic="true">
-              {visiblePage} / {totalPages}
-            </span>
-            <button
-              type="button"
-              onClick={() => setCurrentPage(visiblePage + 1)}
-              disabled={visiblePage === totalPages}
-            >
-              Next
-            </button>
-          </nav>
+        {activeProject && (
+          <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />
         )}
       </div>
     </section>
