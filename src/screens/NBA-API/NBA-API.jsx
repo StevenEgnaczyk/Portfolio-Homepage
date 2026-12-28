@@ -5,6 +5,7 @@ import PlaceHolder_Image from '../../assets/Projects/NBA API/placeholder.png';
 
 const NBA_API = () => {
   const navigate = useNavigate();
+  const [season, setSeason] = useState('2026-27');
   const [team, setTeam] = useState('Dallas Mavericks');
   const [stat1, setStat1] = useState('Points');
   const [stat2, setStat2] = useState('Rebounds');
@@ -39,7 +40,7 @@ const NBA_API = () => {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ team, stat1, stat2 }),
+        body: JSON.stringify({ season, team, stat1, stat2 }),
         signal: controller.signal,
       });
       if (!response.ok) throw new Error('The statistics service returned an error.');
@@ -50,7 +51,7 @@ const NBA_API = () => {
       if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
       imageUrlRef.current = url;
       setImageSrc(url);
-      setChartLabel(`${team}: ${stat1} vs. ${stat2}`);
+      setChartLabel(`${team}, ${season}: ${stat1} vs. opponent ${stat2}`);
     } catch (err) {
       if (timedOut) {
         setError('The service took too long to respond. Please try again.');
@@ -69,13 +70,20 @@ const NBA_API = () => {
       <main className="nba-api-container">
         <h1>NBA Stat Visualizer</h1>
         <p className="nba-api-description">
-          This NBA Stat Visualizer allows you to select any NBA team and two statistics
-          to compare. Once you make your selections, the program generates a visualization
-          based on the data. Click 'Submit' and wait for the visual representation of the selected stats.
+          Compare a team’s performance with its opponents across regular-season games.
+          The current season updates nightly as box scores become available.
         </p>
         
         <form className="nba-api-form" onSubmit={handleSubmit}>
         <div className="nba-api-dropdown-container">
+          <div className="nba-api-dropdown">
+            <label htmlFor="season" className="nba-api-label">Season</label>
+            <select id="season" className="nba-api-select" value={season} disabled={loading}
+              onChange={(event) => setSeason(event.target.value)}>
+              <option value="2026-27">2026–27</option>
+              <option value="2025-26">2025–26</option>
+            </select>
+          </div>
           <div className="nba-api-dropdown">
             <label htmlFor="teams" className="nba-api-label">Select NBA Team:</label>
             <select
@@ -119,7 +127,7 @@ const NBA_API = () => {
           </div>
 
           <div className="nba-api-dropdown">
-            <label htmlFor="stat1" className="nba-api-label">Select Statistic 1:</label>
+            <label htmlFor="stat1" className="nba-api-label">Team statistic</label>
             <select
               id="stat1"
               className="nba-api-select"
@@ -149,7 +157,7 @@ const NBA_API = () => {
           </div>
 
           <div className="nba-api-dropdown">
-            <label htmlFor="stat2" className="nba-api-label">Select Statistic 2:</label>
+            <label htmlFor="stat2" className="nba-api-label">Opponent statistic</label>
             <select
               id="stat2"
               className="nba-api-select"
