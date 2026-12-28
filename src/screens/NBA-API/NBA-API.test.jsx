@@ -21,13 +21,15 @@ test('submits selected values and displays a validated image; revokes the image 
   URL.createObjectURL = jest.fn().mockReturnValue('blob:chart');
   URL.revokeObjectURL = jest.fn();
   const { unmount } = renderDemo();
+  expect(screen.getByLabelText('Season')).toHaveValue('2026-27');
+  fireEvent.change(screen.getByLabelText('Season'), { target: { value: '2025-26' } });
   fireEvent.change(screen.getByLabelText('Select NBA Team:'), { target: { value: 'Boston Celtics' } });
   fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
   expect(screen.getByRole('button', { name: 'Submit' })).toBeDisabled();
-  const image = await screen.findByRole('img', { name: 'Boston Celtics: Points vs. Rebounds' });
+  const image = await screen.findByRole('img', { name: 'Boston Celtics, 2025-26: Points vs. opponent Rebounds' });
   expect(image).toHaveAttribute('src', 'blob:chart');
   expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual({
-    team: 'Boston Celtics', stat1: 'Points', stat2: 'Rebounds'
+    season: '2025-26', team: 'Boston Celtics', stat1: 'Points', stat2: 'Rebounds'
   });
   unmount();
   expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:chart');
