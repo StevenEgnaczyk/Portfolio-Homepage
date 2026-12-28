@@ -3,6 +3,27 @@ import './Projects.css'
 
 const projectsData = [
   {
+    title: 'Daily Conquest',
+    category: 'software-development',
+    description:
+      'A browser strategy game where everyone gets the same 6v6 battle each day. A date seed selects both teams and one of four maps.',
+    tags: ['JavaScript', 'SVG', 'Node.js'],
+    images: [
+      require('../../assets/Projects/DailyConquest/board.jpg'),
+      require('../../assets/Projects/DailyConquest/move.jpg'),
+      require('../../assets/Projects/DailyConquest/aim.jpg'),
+    ],
+    imageDescriptions: [
+      'Two teams line up on opposite sides of the Aurora battlefield.',
+      'A highlighted path shows where the selected unit can move.',
+      'An attack preview shows the damage and chance to hit.',
+    ],
+    githubLink: '',
+    demoLink: 'https://aurora-daily-battle-15.chippernova10.chatgpt.site/',
+    demoLabel: 'Play today’s battle',
+    dates: { start: new Date(2026, 11), end: 'Present' },
+  },
+  {
     title: 'Spotify Genie',
     category: 'machine-learning',
     description:
@@ -134,6 +155,9 @@ const projectsData = [
 ]
 
 projectsData.sort((a, b) => {
+  if (a.dates.end === 'Present' && b.dates.end === 'Present') {
+    return b.dates.start - a.dates.start
+  }
   if (a.dates.end === 'Present') return -1
   if (b.dates.end === 'Present') return 1
   return b.dates.end - a.dates.end
@@ -172,7 +196,7 @@ const Project = ({ project }) => {
       <div className="project__media">
         <img
           src={project.images[currentSlide]}
-          alt={project.title}
+          alt={project.imageDescriptions?.[currentSlide] || project.title}
           className="project__img"
           onError={(e) => {
             e.target.style.display = 'none'
@@ -217,11 +241,11 @@ const Project = ({ project }) => {
           {project.demoLink && (
             project.demoLink.startsWith('http') ? (
               <a href={project.demoLink} target="_blank" rel="noopener noreferrer">
-                Live demo
+                {project.demoLabel || 'Live demo'}
               </a>
             ) : (
               <a href={project.demoLink}>
-                Live demo
+                {project.demoLabel || 'Live demo'}
               </a>
             )
           )}
