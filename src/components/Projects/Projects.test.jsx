@@ -2,38 +2,22 @@ import '@testing-library/jest-dom'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import Projects from './Projects'
 
-const resizeTo = (width) => {
-  window.innerWidth = width
-  fireEvent(window, new Event('resize'))
-}
-
-const originalWidth = window.innerWidth
-
-afterEach(() => {
-  window.innerWidth = originalWidth
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', '') }
+  HTMLDialogElement.prototype.close = function () { fireEvent(this, new Event('close')) }
 })
 
-test('keeps the last page valid when the viewport changes from mobile to desktop', () => {
-  resizeTo(390)
+test('shows all ten projects without paging and closes the detail view', () => {
   render(<Projects />)
-
-  const pages = screen.getByRole('navigation', { name: 'Project pages' })
-  const next = within(pages).getByRole('button', { name: 'Next' })
-  fireEvent.click(next)
-  fireEvent.click(next)
-  expect(within(pages).getByText('3 / 3')).toBeInTheDocument()
-
-  resizeTo(1280)
-  expect(within(pages).getByText('2 / 2')).toBeInTheDocument()
-  expect(screen.getAllByRole('article').length).toBeGreaterThan(0)
-  expect(next).toBeDisabled()
+  expect(screen.getAllByRole('article')).toHaveLength(10)
+  fireEvent.click(screen.getByRole('button', { name: 'LockedIn' }))
+  expect(screen.getByRole('dialog', { name: 'LockedIn' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /Close/ }))
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
 
-test('filters by category and resets the page', () => {
-  resizeTo(390)
+test('filters the gallery by category', () => {
   render(<Projects />)
-  fireEvent.click(within(screen.getByRole('navigation', { name: 'Project pages' })).getByRole('button', { name: 'Next' }))
-
   const filters = screen.getByRole('group', { name: 'Project categories' })
   const ml = within(filters).getByRole('button', { name: 'ML' })
   fireEvent.click(ml)
@@ -45,6 +29,7 @@ test('filters by category and resets the page', () => {
 test('lets the carousel recover from broken images and supports arrow keys', () => {
   render(<Projects />)
   fireEvent.click(screen.getByRole('button', { name: 'ML' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Spotify Genie' }))
   const carousel = screen.getByRole('group', { name: 'Spotify Genie screenshots' })
   const next = within(carousel).getByRole('button', { name: 'Next image' })
   const prev = within(carousel).getByRole('button', { name: 'Previous image' })
@@ -66,9 +51,9 @@ test('lets the carousel recover from broken images and supports arrow keys', () 
 })
 
 test('keeps Daily Conquest first with a public play link and portfolio repository', () => {
-  resizeTo(390)
   render(<Projects />)
-  const card = screen.getAllByRole('article')[0]
+  fireEvent.click(within(screen.getAllByRole('article')[0]).getByRole('button', { name: 'Daily Conquest' }))
+  const card = screen.getByRole('dialog')
   expect(within(card).getByRole('heading', { name: 'Daily Conquest' })).toBeInTheDocument()
   expect(within(card).getByRole('link', { name: 'Play today’s battle' })).toHaveAttribute(
     'href', 'https://aurora-daily-battle-15.chippernova10.chatgpt.site/'
@@ -81,12 +66,12 @@ test('keeps Daily Conquest first with a public play link and portfolio repositor
   expect(within(card).getByRole('img')).toHaveAttribute('alt', expect.stringContaining('Greenleaf battle'))
   fireEvent.click(within(card).getByRole('button', { name: 'Next image' }))
   expect(within(card).getByRole('img')).toHaveAttribute('alt', expect.stringContaining('three banners'))
+  fireEvent.click(screen.getByRole('button', { name: /Close/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Software' }))
   expect(screen.getByRole('heading', { name: 'Daily Conquest' })).toBeInTheDocument()
 })
 
 test('shows completion dates for Infinigrams and DataBaseD', () => {
-  resizeTo(1280)
   render(<Projects />)
   for (const [name, dates] of [['Infinigrams', 'Feb 2025 – Dec 2026'], ['DataBaseD', 'Oct 2024 – Feb 2025']]) {
     const card = screen.getByRole('heading', { name }).closest('article')
