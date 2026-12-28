@@ -7,7 +7,7 @@ const projectsData = [
     category: 'software-development',
     description:
       'A browser strategy game where everyone gets the same 6v6 battle each day. A date seed selects both teams and one of four maps.',
-    tags: ['JavaScript', 'SVG', 'Node.js'],
+    tags: ['JavaScript', 'Seeded RNG', 'Turn-based tactics'],
     images: [
       require('../../assets/Projects/DailyConquest/board.jpg'),
       require('../../assets/Projects/DailyConquest/move.jpg'),
@@ -15,8 +15,8 @@ const projectsData = [
     ],
     imageDescriptions: [
       'Two teams line up on opposite sides of the Aurora battlefield.',
-      'A highlighted path shows where the selected unit can move.',
-      'An attack preview shows the damage and chance to hit.',
+      'Blue tiles show where Gastly can move on the Aurora battlefield.',
+      'Gastly aims an attack using directional arrows and a highlighted target tile.',
     ],
     githubLink: '',
     demoLink: 'https://aurora-daily-battle-15.chippernova10.chatgpt.site/',
@@ -140,8 +140,8 @@ const projectsData = [
   {
     title: 'Infinigrams',
     category: 'software-development',
-    description: 'Create and play infinite grid-based puzzles in the browser.',
-    tags: ['React', 'Tailwind CSS', 'Vite'],
+    description: 'Solve nonograms from numbered clues, share seeded boards, or turn a photo into a puzzle.',
+    tags: ['React', 'TypeScript', 'Vite'],
     images: [
       require('../../assets/Projects/Infinigrams/Infinigrams_1.png'),
       require('../../assets/Projects/Infinigrams/Infinigrams_2.png'),
