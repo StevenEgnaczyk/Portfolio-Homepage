@@ -11,9 +11,11 @@ const HomePage = () => {
     <div className="page-shell">
       <Nav />
       <Header />
-      <About />
-      <Experience />
-      <Projects />
+      <main id="main-content" tabIndex={-1}>
+        <About />
+        <Experience />
+        <Projects />
+      </main>
       <Footer />
     </div>
   )

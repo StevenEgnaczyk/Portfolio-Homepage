@@ -1,39 +1,76 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter as Router, Link, Route, Routes, useLocation } from 'react-router';
 import ReactGA from 'react-ga4';
 import HomePage from './screens/HomePage.jsx';
-import NBA_API from './screens/NBA-API/NBA-API';
-import LockedIn from './screens/LockedIn/LockedIn.jsx';
 import { GraphDataProvider } from './screens/LockedIn/GraphDataContext';
 
-function AnalyticsAndAPI() {
-  const location = useLocation();
+const NBA_API = lazy(() => import('./screens/NBA-API/NBA-API'));
+const LockedIn = lazy(() => import('./screens/LockedIn/LockedIn.jsx'));
+
+function Analytics() {
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    // Initialize Google Analytics
-    ReactGA.initialize('G-62M60FY37N');
-    ReactGA.send({ hitType: 'pageview', page: location.pathname, title: document.title });
+    ReactGA.initialize('G-62M60FY37N', { gtagOptions: { send_page_view: false } });
+  }, []);
 
-    // POST request to spin up the API
-    fetch('https://nba-statistics-visualizer.onrender.com/submit', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        message: 'Hello World!',
-      }),
-    })
-      .then(response => response.json())
-      .then(data => {
-        console.log('API Response:', data);
-      })
-      .catch((error) => {
-        console.error('Error:', error);
-      });
-  }, [location]);
+  useEffect(() => {
+    const routePath = pathname.replace(/\/+$/, '') || '/';
+    const title = routePath === '/nba-api'
+      ? 'NBA Stat Visualizer | Steven Egnaczyk'
+      : routePath === '/locked-in'
+        ? 'LockedIn | Steven Egnaczyk'
+        : routePath === '/'
+          ? 'Steven Egnaczyk — Associate Product Manager'
+          : 'Page not found | Steven Egnaczyk';
+    document.title = title;
+    ReactGA.send({ hitType: 'pageview', page: pathname, title });
+  }, [pathname]);
 
-  return null; // This component doesn't render anything
+  return null;
+}
+
+function RouteMessage({ heading, children }) {
+  return (
+    <main className="container" style={{ paddingBlock: '5rem' }}>
+      <h1>{heading}</h1>
+      <p style={{ marginBlock: '1rem' }}>{children}</p>
+      <Link className="btn btn-secondary" to="/">Back to portfolio</Link>
+    </main>
+  );
+}
+
+class DemoErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <RouteMessage heading="Demo unavailable">
+          The demo could not be loaded on this device. Try refreshing the page or return to the portfolio.
+        </RouteMessage>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function Demo({ children }) {
+  const { pathname } = useLocation();
+  return (
+    <DemoErrorBoundary key={pathname}>
+      <Suspense fallback={<main className="container" role="status" style={{ paddingBlock: '5rem' }}>Loading demo…</main>}>
+        {children}
+      </Suspense>
+    </DemoErrorBoundary>
+  );
 }
 
 function App() {
@@ -41,11 +78,12 @@ function App() {
     <div className="App">
       <GraphDataProvider>
         <Router>
-          <AnalyticsAndAPI />
+          <Analytics />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/nba-api" element={<NBA_API />} />
-            <Route path="/locked-in" element={<LockedIn />} />
+            <Route path="/nba-api" element={<Demo><NBA_API /></Demo>} />
+            <Route path="/locked-in" element={<Demo><LockedIn /></Demo>} />
+            <Route path="*" element={<RouteMessage heading="Page not found">This page does not exist.</RouteMessage>} />
           </Routes>
         </Router>
       </GraphDataProvider>

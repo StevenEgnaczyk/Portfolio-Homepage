@@ -23,6 +23,9 @@ const Footer = () => {
             Open to conversations about product management, building customer-facing
             products, and interesting side projects. Send a note and I&apos;ll get back to you.
           </p>
+          <a className="footer__email" href="mailto:stevenegnaczyk@gmail.com">
+            stevenegnaczyk@gmail.com
+          </a>
           <div className="footer__socials">
             <a href="mailto:stevenegnaczyk@gmail.com" aria-label="Email">
               <MdEmail />
@@ -36,11 +39,16 @@ const Footer = () => {
           </div>
         </div>
 
-        <form className="footer__form" onSubmit={handleSubmit}>
+        <form className="footer__form" onSubmit={handleSubmit} aria-label="Compose an email">
+          <p className="footer__form-note">
+            This form opens your email app with the message ready to send.
+          </p>
           <label className="footer__field">
             <span>Name</span>
             <input
               type="text"
+              name="name"
+              autoComplete="name"
               placeholder="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -51,6 +59,8 @@ const Footer = () => {
             <span>Email</span>
             <input
               type="email"
+              name="email"
+              autoComplete="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -60,6 +70,7 @@ const Footer = () => {
           <label className="footer__field">
             <span>Message</span>
             <textarea
+              name="message"
               placeholder="What are you working on?"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -67,7 +78,7 @@ const Footer = () => {
             />
           </label>
           <button type="submit" className="btn btn-primary">
-            <MdEmail /> Send Message
+            <MdEmail /> Open email app
           </button>
         </form>
       </div>

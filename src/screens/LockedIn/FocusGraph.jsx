@@ -1,78 +1,97 @@
-import React, { useRef, useCallback, useEffect, forwardRef, useImperativeHandle } from 'react';
+import React, { useRef, useCallback, useEffect, forwardRef, useImperativeHandle, useMemo, useState } from 'react';
 import ForceGraph3D from 'react-force-graph-3d';
 import { useGraphData } from './GraphDataContext';
 
-const FocusGraph = forwardRef(({ nodeClick }, props, ref) => {
+const getViewport = () => ({ width: window.innerWidth, height: window.innerHeight });
+const linkId = endpoint => typeof endpoint === 'object' ? endpoint.id : endpoint;
+
+const FocusGraph = forwardRef(({ nodeClick }, ref) => {
   const fgRef = useRef();
   const { graphData, setGraphData } = useGraphData();
-
-  const handleClick = useCallback(
-    (node) =>{
-      moveToNode(node);
-      nodeClick(node);
-    },
-    [fgRef]
-  );
-
-  const moveToNode = useCallback((node) => {
-    const distance = 40;
-    const distRatio = 1 + distance / Math.hypot(node.x, node.y, node.z);
-
-    fgRef.current.cameraPosition(
-      { x: node.x * distRatio, y: node.y * distRatio, z: node.z * distRatio }, // new position
-      node, // lookAt
-      3000 // ms transition duration
-    );
-  }, [fgRef]);
-
-    // Define the reset function
-  const resetCamera = useCallback(() => {
-
-    // Customize this based on your needs
-  }, []);
-
-  // Expose the reset function to parent components
-  useImperativeHandle(ref, () => ({
-    reset: resetCamera,
-  }));
+  const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [viewport, setViewport] = useState(getViewport);
 
   useEffect(() => {
-    // Only fetch data if graphData is not available
-    if (!graphData) {
-      fetch('./graphDataTemp.json')
-        .then((res) => res.json())
-        .then((data) => {
-          setGraphData(data); // Set the fetched data to context
-        })
-        .catch((error) => console.error("Error fetching graph data:", error)); // Handle errors
-        setGraphData(graphData);
-    }
-  }, [graphData, setGraphData]);
+    const resize = () => setViewport(getViewport());
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
 
-  if (!graphData || !graphData.nodes || !graphData.links) {
-    return <div>Loading...</div>;
+  const connectionCounts = useMemo(() => {
+    const counts = new Map();
+    for (const link of graphData?.links || []) {
+      for (const id of [linkId(link.source), linkId(link.target)]) {
+        counts.set(id, (counts.get(id) || 0) + 1);
+      }
+    }
+    return counts;
+  }, [graphData]);
+
+  const handleClick = useCallback(node => {
+    const distance = 40;
+    const length = Math.hypot(node.x, node.y, node.z);
+    if (fgRef.current && Number.isFinite(length)) {
+      const position = length > 0
+        ? { x: node.x * (1 + distance / length), y: node.y * (1 + distance / length), z: node.z * (1 + distance / length) }
+        : { x: 0, y: 0, z: distance };
+      fgRef.current.cameraPosition(position, node, 1200);
+    }
+    nodeClick(node);
+  }, [nodeClick]);
+
+  useImperativeHandle(ref, () => ({
+    reset: () => fgRef.current?.zoomToFit(800, 40),
+  }), []);
+
+  useEffect(() => {
+    if (graphData) return;
+
+    const controller = new AbortController();
+    setError('');
+    fetch('/graphDataTemp.json', { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error('Unable to load the network');
+        return res.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data.nodes) || !Array.isArray(data.links)) {
+          throw new Error('Invalid graph data');
+        }
+        if (!controller.signal.aborted) setGraphData(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setError('Unable to load the example network. Please retry.');
+      });
+    return () => controller.abort();
+  }, [graphData, setGraphData, attempt]);
+
+  if (error) {
+    return <div className="graph-status" role="alert"><p>{error}</p><button className="btn btn-secondary" onClick={() => setAttempt(value => value + 1)}>Retry</button></div>;
+  }
+  if (!graphData) {
+    return <div className="graph-status" role="status">Loading example network…</div>;
   }
 
   return (
-    <div style={{ width: '100vw', height: '100vh', margin: 0 }}>
-      <ForceGraph3D
-        ref={fgRef}
-        graphData={graphData}
-        nodeId={node => node.name}
-        nodeAutoColorBy={node => graphData.links.filter(link => link.source === node.id || link.target === node.id).length} // Color nodes by number of connections
-        nodeLabel="name"
-        showNavInfo={false}
-        nodeOpacity={1}
-        enableNodeDrag={false}
-        nodeVal={node => Math.sqrt(node.size) / 2} // Set node size based on size property
-        onNodeClick={handleClick}
-        linkWidth={link => link.thickness} // Use the thickness property
-        linkOpacity={0.1}
-        backgroundColor="black"
-      />
-    </div>
+    <ForceGraph3D
+      ref={fgRef}
+      graphData={graphData}
+      width={viewport.width}
+      height={viewport.height}
+      nodeId="id"
+      nodeAutoColorBy={node => connectionCounts.get(node.id) || 0}
+      nodeLabel="name"
+      showNavInfo={false}
+      nodeOpacity={1}
+      enableNodeDrag={false}
+      nodeVal={node => Math.sqrt(node.size) / 2}
+      onNodeClick={handleClick}
+      linkWidth={link => link.thickness}
+      linkOpacity={0.1}
+      backgroundColor="black"
+    />
   );
 });
-
 
 export default FocusGraph;

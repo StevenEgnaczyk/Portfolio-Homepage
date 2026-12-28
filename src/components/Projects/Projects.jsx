@@ -180,37 +180,46 @@ const formatDate = (date) => {
 
 const Project = ({ project }) => {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [failedSlides, setFailedSlides] = useState([])
 
-  const nextSlide = (e) => {
-    e.stopPropagation()
-    setCurrentSlide((currentSlide + 1) % project.images.length)
-  }
+  const nextSlide = () => setCurrentSlide((slide) => (slide + 1) % project.images.length)
 
-  const prevSlide = (e) => {
-    e.stopPropagation()
-    setCurrentSlide((currentSlide - 1 + project.images.length) % project.images.length)
+  const prevSlide = () =>
+    setCurrentSlide((slide) => (slide - 1 + project.images.length) % project.images.length)
+
+  const handleCarouselKeyDown = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      if (event.key === 'ArrowLeft') prevSlide()
+      else nextSlide()
+    }
   }
 
   return (
     <article className="project">
-      <div className="project__media">
-        <img
-          src={project.images[currentSlide]}
-          alt={project.imageDescriptions?.[currentSlide] || project.title}
-          className="project__img"
-          onError={(e) => {
-            e.target.style.display = 'none'
-          }}
-        />
+      <div className="project__media" role="group" aria-label={`${project.title} screenshots`}>
+        {failedSlides.includes(currentSlide) ? (
+          <p className="project__unavailable">Screenshot unavailable</p>
+        ) : (
+          <img
+            key={currentSlide}
+            src={project.images[currentSlide]}
+            alt={project.imageDescriptions?.[currentSlide] || project.title}
+            className="project__img"
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailedSlides((slides) => [...slides, currentSlide])}
+          />
+        )}
         {project.images.length > 1 && (
           <div className="project__controls">
-            <button type="button" className="project__nav" onClick={prevSlide} aria-label="Previous image">
+            <button type="button" className="project__nav" onClick={prevSlide} onKeyDown={handleCarouselKeyDown} aria-label="Previous image">
               ‹
             </button>
-            <span className="project__count">
+            <span className="project__count" aria-live="polite" aria-atomic="true">
               {currentSlide + 1} / {project.images.length}
             </span>
-            <button type="button" className="project__nav" onClick={nextSlide} aria-label="Next image">
+            <button type="button" className="project__nav" onClick={nextSlide} onKeyDown={handleCarouselKeyDown} aria-label="Next image">
               ›
             </button>
           </div>
@@ -258,7 +267,9 @@ const Project = ({ project }) => {
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [currentPage, setCurrentPage] = useState(1)
-  const [projectsPerPage, setProjectsPerPage] = useState(6)
+  const [projectsPerPage, setProjectsPerPage] = useState(() =>
+    window.innerWidth > 800 ? 5 : 4
+  )
 
   useEffect(() => {
     const updateProjectsPerPage = () => {
@@ -278,10 +289,16 @@ const Projects = () => {
     (project) => selectedCategory === 'all' || project.category === selectedCategory
   )
 
-  const indexOfLastProject = currentPage * projectsPerPage
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / projectsPerPage))
+  const visiblePage = Math.min(currentPage, totalPages)
+  const indexOfLastProject = visiblePage * projectsPerPage
   const indexOfFirstProject = indexOfLastProject - projectsPerPage
   const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject)
-  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage)
+
+  // A resize can remove the last page. Clamp before slicing so projects never disappear.
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, totalPages))
+  }, [totalPages])
 
   return (
     <section id="projects" className="projects-section">
@@ -292,7 +309,7 @@ const Projects = () => {
           Side projects I work on in my free time.
         </p>
 
-        <div className="project-tabs" aria-label="Project categories">
+        <div className="project-tabs" role="group" aria-label="Project categories">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -313,25 +330,25 @@ const Projects = () => {
         </div>
 
         {totalPages > 1 && (
-          <div className="pagination">
+          <nav className="pagination" aria-label="Project pages">
             <button
               type="button"
-              onClick={() => setCurrentPage(currentPage - 1)}
-              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(visiblePage - 1)}
+              disabled={visiblePage === 1}
             >
               Previous
             </button>
-            <span>
-              {currentPage} / {totalPages}
+            <span aria-live="polite" aria-atomic="true">
+              {visiblePage} / {totalPages}
             </span>
             <button
               type="button"
-              onClick={() => setCurrentPage(currentPage + 1)}
-              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(visiblePage + 1)}
+              disabled={visiblePage === totalPages}
             >
               Next
             </button>
-          </div>
+          </nav>
         )}
       </div>
     </section>

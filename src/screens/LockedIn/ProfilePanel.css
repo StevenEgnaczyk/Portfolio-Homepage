@@ -1,10 +1,12 @@
-
 .big-profile {
-    color: white;
+    color: var(--ink);
     display: flex;
     flex-direction: column;
+    gap: .75rem;
+    overflow-wrap: anywhere;
 }
-
-.popout-button {
-    margin-left: auto;
+.big-profile .popout-button { align-self: flex-end; }
+.big-profile .example-profile-note {
+    font-size: .8rem;
+    color: var(--ink-muted);
 }

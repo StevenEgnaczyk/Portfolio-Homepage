@@ -1,41 +1,34 @@
 import './LockedIn.css';
-import React, { useEffect, useRef, useState } from "react";
-import { useGraphData } from "./GraphDataContext";
-import ForceGraph3D from "react-force-graph-3d";
-import NavBarLeft from "./NavBarLeft";
-import { ToastContainer } from 'react-toastify';
-import "react-toastify/dist/ReactToastify.css";
+import React, { useRef, useState } from 'react';
+import { Link } from 'react-router';
+import NavBarLeft from './NavBarLeft';
 import FocusGraph from './FocusGraph';
 import PositionControls from './PositionControls';
-import { GraphDataProvider } from './GraphDataContext';
 
 const LockedIn = () => {
-
-
   const [activeNode, setActiveNode] = useState(null);
   const graphRef = useRef();
-  const { graphData } = useGraphData();
 
-  const [resetCamera, setResetCamera ] = useState(false);
-
-  const handleNodeClick = (node) => {
-      setActiveNode(node);
-  }
+  const handleResetCamera = () => {
+    graphRef.current?.reset();
+    setActiveNode(null);
+  };
 
   return (
-            <div className='page'>
-      <div style={{ width: '100vw', height: '100vh', margin: 0 }}>
-      <FocusGraph nodeClick={handleNodeClick} resetCamera={resetCamera} ref={graphRef} />
+    <main className="lockedin-page">
+      <FocusGraph nodeClick={setActiveNode} ref={graphRef} />
+      <aside className="navbarleft" aria-label="Network profiles">
+        <NavBarLeft activeNode={activeNode} clearActiveNode={() => setActiveNode(null)} />
+      </aside>
+      <div className="position-controls">
+        <PositionControls onReset={handleResetCamera} />
       </div>
-      <div className='navbarleft'>
-        <NavBarLeft activeNode={activeNode}/>
+      <div className="lockedin-demo-meta">
+        <Link className="btn btn-secondary" to="/">Back to portfolio</Link>
+        <p>LockedIn · Example profiles</p>
       </div>
-      <div className='position-controls'>
-        <PositionControls setResetCamera={setResetCamera} />
-      </div>
-      <ToastContainer position="top-center" />
-    </div>
+    </main>
   );
-}
+};
 
 export default LockedIn;

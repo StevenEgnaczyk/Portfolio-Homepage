@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './ShipsBackground.css'
 
 const ShipsBackground = () => {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
+  const [paused, setPaused] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -11,14 +12,18 @@ const ShipsBackground = () => {
     if (!wrap || !canvas) return
 
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
     let raf = 0
+    let visible = true
+    let lastFrame = null
+    let elapsed = 0
     let width = 0
     let height = 0
     let dpr = 1
     let time = 0
     let glitchUntil = 0
     let nextGlitch = 12000 + Math.random() * 8000
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reducedMotion = paused
 
     const ships = [
       { x: 0.08, y: 0.82, scale: 1.35, speed: 0.01, direction: 1, lights: 5 },
@@ -122,7 +127,9 @@ const ShipsBackground = () => {
     }
 
     const frame = (ts) => {
-      time = reducedMotion ? 0 : ts * 0.001
+      if (lastFrame !== null && !reducedMotion) elapsed += Math.min(ts - lastFrame, 100)
+      lastFrame = ts
+      time = reducedMotion ? 0 : elapsed * 0.001
       ctx.clearRect(0, 0, width, height)
 
       stars.forEach((star) => {
@@ -150,13 +157,13 @@ const ShipsBackground = () => {
       }
       ctx.stroke()
 
-      const glitching = !reducedMotion && ts < glitchUntil
+      const glitching = !reducedMotion && elapsed < glitchUntil
       ships.forEach((ship) => drawShip(ship, time, glitching))
 
       if (!reducedMotion) {
-        if (ts > nextGlitch) {
-          glitchUntil = ts + 50 + Math.random() * 60
-          nextGlitch = ts + 12000 + Math.random() * 10000
+        if (elapsed > nextGlitch) {
+          glitchUntil = elapsed + 50 + Math.random() * 60
+          nextGlitch = elapsed + 12000 + Math.random() * 10000
         }
         if (glitching) {
           const sy = height * (0.55 + Math.random() * 0.25)
@@ -168,34 +175,60 @@ const ShipsBackground = () => {
             // ignore
           }
         }
-        raf = requestAnimationFrame(frame)
+        if (visible && !document.hidden) raf = requestAnimationFrame(frame)
       }
     }
 
-    resize()
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
-      resize()
+    const syncAnimation = () => {
+      cancelAnimationFrame(raf)
+      lastFrame = null
       if (reducedMotion) frame(0)
-    }) : null
-    if (ro) ro.observe(wrap)
-    window.addEventListener('resize', resize)
-    if (reducedMotion) {
-      frame(0)
-    } else {
-      raf = requestAnimationFrame(frame)
+      else if (visible && !document.hidden) raf = requestAnimationFrame(frame)
     }
+    const onResize = () => {
+      resize()
+      if (reducedMotion || !visible || document.hidden) { lastFrame = null; frame(performance.now()) }
+    }
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null
+    if (ro) ro.observe(wrap)
+    const observer = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      syncAnimation()
+    }) : null
+    if (observer) observer.observe(wrap)
+
+    resize()
+    window.addEventListener('resize', onResize)
+    document.addEventListener('visibilitychange', syncAnimation)
+    syncAnimation()
 
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
-      if (ro) ro.disconnect()
+      window.removeEventListener('resize', onResize)
+      document.removeEventListener('visibilitychange', syncAnimation)
+      ro?.disconnect()
+      observer?.disconnect()
     }
+  }, [paused])
+
+  // Update the default if the operating system's motion preference changes.
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (!query) return
+    const onChange = (event) => setPaused(event.matches)
+    query.addEventListener?.('change', onChange)
+    return () => query.removeEventListener?.('change', onChange)
   }, [])
 
   return (
-    <div className="ships-bg" ref={wrapRef} aria-hidden="true">
-      <canvas ref={canvasRef} className="ships-bg__canvas" />
-    </div>
+    <>
+      <div className="ships-bg" ref={wrapRef} aria-hidden="true">
+        <canvas ref={canvasRef} className="ships-bg__canvas" />
+      </div>
+      <button type="button" className="ships-bg__toggle" onClick={() => setPaused(value => !value)}>
+        {paused ? 'Play background animation' : 'Pause background animation'}
+      </button>
+    </>
   )
 }
 

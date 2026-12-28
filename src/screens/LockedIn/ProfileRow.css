@@ -1,33 +1,26 @@
-
-* {
-    margin: 0;
-}
-
 .profile-row {
-    background-color: #999999;
-    padding: 1rem;
-    margin: 4px;
-    border-radius: 1rem;
+    background-color: var(--paper-elevated);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: .85rem;
+    margin: .25rem 0;
+    border-radius: .65rem;
     display: flex;
-    flex-direction: row;
-    gap: 1rem;
+    text-align: left;
+    width: 100%;
     align-items: center;
     cursor: pointer;
-    user-select: none;
+    overflow-wrap: anywhere;
 }
 
+.profile-row:hover { border-color: var(--accent); }
 .user-text {
     display: flex;
     flex-direction: column;
+    font-size: .9rem;
 }
-
 .linkedTitle {
-    margin: auto 0;
-    text-align: left;
-    font-size: 1.2rem;
-    color: black;
-}
-
-p {
-    font-size: 1rem;
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-weight: 600;
 }

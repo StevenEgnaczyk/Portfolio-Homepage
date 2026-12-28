@@ -1,15 +1,21 @@
 {
-    "builds": [
-      {
-        "src": "package.json",
-        "use": "@vercel/static-build",
-        "config": {
-          "distDir": "build"
-        }
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
       }
-    ],
-    "rewrites": [
-    { "source": "/nba-api", "destination": "/index.html" }
-    ]
-  }
-  
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/nba-api",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/locked-in",
+      "destination": "/index.html"
+    }
+  ]
+}

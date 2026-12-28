@@ -31,6 +31,8 @@ const About = () => {
                   src={ohioStateLogo}
                   alt=""
                   className="about__edu-logo"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="about__edu-text">
                   <strong>MS, Computer Science, AI Specialization</strong>
@@ -42,6 +44,8 @@ const About = () => {
                   src={ohioStateLogo}
                   alt=""
                   className="about__edu-logo"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="about__edu-text">
                   <strong>BS, Computer Science</strong>

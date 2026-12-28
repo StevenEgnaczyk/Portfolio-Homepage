@@ -13,3 +13,23 @@
   opacity: 1;
   pointer-events: none !important;
 }
+
+.ships-bg__toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink-muted);
+  font: 0.72rem var(--font-mono);
+  cursor: pointer;
+}
+
+.ships-bg__toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
