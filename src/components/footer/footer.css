@@ -29,8 +29,8 @@
 }
 
 .footer__socials a {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,7 +79,7 @@
   padding: 0.85rem 1rem;
   border-radius: var(--radius);
   background: var(--paper);
-  border: 1.5px solid var(--line);
+  border: 1.5px solid rgba(0, 229, 255, 0.45);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -168,5 +168,22 @@
 
   .permalinks {
     justify-content: center;
+  }
+}
+
+.footer__email {
+  display: inline-block;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.footer__form-note {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+@media screen and (max-width: 400px) {
+  .footer__form {
+    padding: 1rem;
   }
 }

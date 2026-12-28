@@ -1,19 +1,18 @@
-import React from "react";
+import React from 'react';
+import './ProfilePanel.css';
+import { BsChevronDoubleLeft } from 'react-icons/bs';
 
-import './ProfilePanel.css'
-import {BsChevronDoubleLeft} from "react-icons/bs";
-const ProfilePanel = ({node, closeProfile, allNodes}) => {
-    return (
-        <div className={'big-profile'}>
-            <div className={"popout-button"}>
-                <BsChevronDoubleLeft className={'icon'} onClick={closeProfile}/>
-            </div>
-            <h1>{node.name}</h1>
-            {node.company && <h3>Company: {node.company}</h3>}
-            {node.position && <h3>Position: {node.position}</h3>}
-            <p>{node.profile_url}</p>
-        </div>
-    )
-}
+const ProfilePanel = ({ node, closeProfile }) => (
+    <div className="big-profile">
+        <button type="button" className="popout-button" aria-label="Back to profile search" onClick={closeProfile}>
+            <BsChevronDoubleLeft aria-hidden="true" />
+        </button>
+        <h2>{node.name}</h2>
+        {node.company && <p>Company: {node.company}</p>}
+        {node.position && <p>Position: {node.position}</p>}
+        {node.connected_on && <p>Connected on: {node.connected_on}</p>}
+        <p className="example-profile-note">Example profile (simulated personal details)</p>
+    </div>
+);
 
 export default ProfilePanel;

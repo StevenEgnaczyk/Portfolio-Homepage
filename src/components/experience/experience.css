@@ -90,6 +90,11 @@
   box-shadow: 0 0 28px rgba(0, 229, 255, 0.12);
 }
 
+.experience__card-heading {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 .experience__trigger {
   display: block;
   width: 100%;
@@ -144,8 +149,11 @@
   margin-bottom: 0.25rem;
 }
 
-.experience__heading h3 {
+.experience__role {
+  font-family: var(--font-display);
   font-size: 1.15rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
 
@@ -163,6 +171,7 @@
 }
 
 .experience__company {
+  display: block;
   font-size: 0.98rem;
   color: var(--ink);
   font-weight: 500;
@@ -170,11 +179,13 @@
 }
 
 .experience__period {
+  display: block;
   font-size: 0.88rem;
   color: var(--ink-faint);
 }
 
 .experience__summary {
+  display: block;
   font-size: 0.85rem;
   color: var(--ink-muted);
   margin-top: 0.35rem;
@@ -297,5 +308,36 @@
   .experience__panel-footer {
     padding-left: 0.95rem;
     padding-right: 0.95rem;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .experience__timeline {
+    --experience-marker-size: 0.7rem;
+  }
+
+  .experience__timeline::before {
+    left: calc(var(--experience-marker-size) / 2 - 0.75px);
+  }
+
+  .experience__item {
+    padding-left: 1.5rem;
+    padding-top: 1.4rem;
+  }
+
+  .experience__marker {
+    left: 0;
+    top: 0.15rem;
+  }
+
+  .experience__year {
+    top: 0.15rem;
+    left: 1.5rem;
+    width: auto;
+    text-align: left;
+  }
+
+  .experience__top {
+    gap: 0.65rem;
   }
 }

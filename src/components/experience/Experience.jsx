@@ -134,7 +134,7 @@ const Experience = () => {
         <h2 className="section-heading">Where I&apos;ve worked</h2>
         <p className="section-lede">
           Product at Insurify, data at Vanguard, and engineering internships —
-          click a role to see what I&apos;ve worked on.
+          select a role to see what I&apos;ve worked on.
         </p>
 
         <ol className="experience__timeline">
@@ -153,35 +153,44 @@ const Experience = () => {
                 </time>
                 <div className="experience__marker" aria-hidden="true" />
                 <div className="experience__card">
-                  <button
-                    type="button"
-                    className="experience__trigger"
-                    aria-expanded={isOpen}
-                    aria-controls={`experience-panel-${id}`}
-                    id={`experience-trigger-${id}`}
-                    onClick={() => toggle(id)}
-                  >
-                    <div className="experience__top">
-                      <span className="experience__logo-wrap">
-                        <img src={exp.logo} alt="" className="experience__logo" />
+                  <h3 className="experience__card-heading">
+                    <button
+                      type="button"
+                      className="experience__trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={`experience-panel-${id}`}
+                      id={`experience-trigger-${id}`}
+                      aria-label={`${exp.role} at ${exp.company}, ${exp.period}`}
+                      onClick={() => toggle(id)}
+                    >
+                      <span className="experience__top">
+                        <span className="experience__logo-wrap">
+                          <img
+                            src={exp.logo}
+                            alt=""
+                            className="experience__logo"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                        <span className="experience__heading">
+                          <span className="experience__title-row">
+                            <span className="experience__role">{exp.role}</span>
+                            {exp.current && <span className="experience__badge">Current</span>}
+                          </span>
+                          <span className="experience__company">
+                            {exp.company}
+                            {exp.team ? ` · ${exp.team}` : ''}
+                          </span>
+                          <span className="experience__period">{exp.period}</span>
+                          {exp.summary && (
+                            <span className="experience__summary">{exp.summary}</span>
+                          )}
+                        </span>
+                        <span className="experience__chevron" aria-hidden="true" />
                       </span>
-                      <div className="experience__heading">
-                        <div className="experience__title-row">
-                          <h3>{exp.role}</h3>
-                          {exp.current && <span className="experience__badge">Current</span>}
-                        </div>
-                        <p className="experience__company">
-                          {exp.company}
-                          {exp.team ? ` · ${exp.team}` : ''}
-                        </p>
-                        <p className="experience__period">{exp.period}</p>
-                        {exp.summary && (
-                          <p className="experience__summary">{exp.summary}</p>
-                        )}
-                      </div>
-                      <span className="experience__chevron" aria-hidden="true" />
-                    </div>
-                  </button>
+                    </button>
+                  </h3>
 
                   <div
                     id={`experience-panel-${id}`}
@@ -212,6 +221,7 @@ const Experience = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="experience__company-link"
+                          aria-label={`View ${exp.company} on LinkedIn`}
                           tabIndex={isOpen ? 0 : -1}
                         >
                           View company

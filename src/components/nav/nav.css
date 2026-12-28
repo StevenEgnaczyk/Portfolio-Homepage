@@ -76,8 +76,8 @@
 
 .site-nav__toggle {
   display: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   background: transparent;
   cursor: pointer;
   position: relative;
@@ -102,32 +102,64 @@
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
+/* Keep the skip link offscreen until a keyboard user reaches it. */
+.site-nav__skip {
+  position: absolute;
+  top: 0.25rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  padding: 0.65rem 0.9rem;
+  background: var(--paper-elevated);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  z-index: 120;
+}
+
+.site-nav__skip:focus {
+  transform: translateY(0);
+}
+
 @media screen and (max-width: 768px) {
   .site-nav__toggle {
     display: block;
+    flex-shrink: 0;
+  }
+
+  .site-nav--open {
+    background: rgba(5, 7, 10, 0.97);
   }
 
   .site-nav__links {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     flex-direction: column;
-    justify-content: center;
-    gap: 2rem;
+    align-items: stretch;
+    gap: 0;
     background: rgba(5, 7, 10, 0.97);
-    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line-strong);
+    padding: 0.5rem max(1.25rem, calc((100% - 1280px) / 2)) 1rem;
+    max-height: min(75vh, 25rem);
+    max-height: min(75dvh, 25rem);
+    overflow-y: auto;
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 180ms ease;
+    transition: opacity 180ms ease, visibility 180ms ease;
   }
 
   .site-nav--open .site-nav__links {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
   }
 
   .site-nav__links a {
+    display: block;
+    padding: 0.65rem 0.25rem;
     font-family: var(--font-mono);
-    font-size: 1.25rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--ink);
   }

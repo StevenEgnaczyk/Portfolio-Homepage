@@ -1,54 +1,72 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import './NBA-API.css';
 import PlaceHolder_Image from '../../assets/Projects/NBA API/placeholder.png';
 
 const NBA_API = () => {
   const navigate = useNavigate();
   const [team, setTeam] = useState('Dallas Mavericks');
-  const [stat1, setStat1] = useState('Rebounds');
+  const [stat1, setStat1] = useState('Points');
   const [stat2, setStat2] = useState('Rebounds');
   const [imageSrc, setImageSrc] = useState(PlaceHolder_Image);
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState('');
+  const [chartLabel, setChartLabel] = useState('Example NBA statistics visualization');
+  const requestRef = useRef(null);
+  const imageUrlRef = useRef(null);
+
+  useEffect(() => () => {
+    requestRef.current?.abort();
+    if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+  }, []);
 
   const API_URL = 'https://nba-statistics-visualizer.onrender.com/submit';
 
-  const handleSubmit = () => {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 90000);
+
     setLoading(true);
-    setProgress(0);
-    fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        team: team,
-        stat1: stat1,
-        stat2: stat2,
-      }),
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.blob();
-      })
-      .then(blob => {
-        const url = URL.createObjectURL(blob);
-        setImageSrc(url);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error('Error:', error);
-        alert('An error occurred: ' + error.message);
-        setLoading(false);
+    setError('');
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ team, stat1, stat2 }),
+        signal: controller.signal,
       });
+      if (!response.ok) throw new Error('The statistics service returned an error.');
+      const blob = await response.blob();
+      if (!blob.type.startsWith('image/')) throw new Error('The service did not return a chart.');
+      if (controller.signal.aborted) return;
+      const url = URL.createObjectURL(blob);
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+      imageUrlRef.current = url;
+      setImageSrc(url);
+      setChartLabel(`${team}: ${stat1} vs. ${stat2}`);
+    } catch (err) {
+      if (timedOut) {
+        setError('The service took too long to respond. Please try again.');
+      } else if (!controller.signal.aborted) {
+        setError('Could not generate the chart. The service may be unavailable; please try again.');
+      }
+    } finally {
+      clearTimeout(timeout);
+      requestRef.current = null;
+      if (!controller.signal.aborted || timedOut) setLoading(false);
+    }
   };
 
   return (
     <div className="nba-api-page">
-      <div className="nba-api-container">
+      <main className="nba-api-container">
         <h1>NBA Stat Visualizer</h1>
         <p className="nba-api-description">
           This NBA Stat Visualizer allows you to select any NBA team and two statistics
@@ -56,6 +74,7 @@ const NBA_API = () => {
           based on the data. Click 'Submit' and wait for the visual representation of the selected stats.
         </p>
         
+        <form className="nba-api-form" onSubmit={handleSubmit}>
         <div className="nba-api-dropdown-container">
           <div className="nba-api-dropdown">
             <label htmlFor="teams" className="nba-api-label">Select NBA Team:</label>
@@ -63,9 +82,10 @@ const NBA_API = () => {
               id="teams"
               className="nba-api-select"
               value={team}
+              disabled={loading}
               onChange={(e) => setTeam(e.target.value)}
             >
-                            <option value="Atlanta Hawks">Atlanta Hawks</option>
+              <option value="Atlanta Hawks">Atlanta Hawks</option>
               <option value="Boston Celtics">Boston Celtics</option>
               <option value="Brooklyn Nets">Brooklyn Nets</option>
               <option value="Charlotte Hornets">Charlotte Hornets</option>
@@ -104,6 +124,7 @@ const NBA_API = () => {
               id="stat1"
               className="nba-api-select"
               value={stat1}
+              disabled={loading}
               onChange={(e) => setStat1(e.target.value)}
             >
               <option value="Points">Points</option>
@@ -133,6 +154,7 @@ const NBA_API = () => {
               id="stat2"
               className="nba-api-select"
               value={stat2}
+              disabled={loading}
               onChange={(e) => setStat2(e.target.value)}
             >
               <option value="Points">Points</option>
@@ -157,33 +179,23 @@ const NBA_API = () => {
           </div>
         </div>
         
-        <div className="nba-api-image-container">
+        <div className="nba-api-button-container">
+          <button type="submit" className="btn btn-primary nba-api-submit-btn" disabled={loading}>Submit</button>
+          <button type="button" className="btn btn-secondary nba-api-submit-btn" onClick={() => navigate('/')}>Home</button>
+        </div>
+        </form>
+        {error && <p className="nba-api-error" role="alert">{error}</p>}
+        <div className="nba-api-image-container" aria-busy={loading}>
           {loading ? (
-            <div className="nba-api-loading-container">
-              <span>Loading...</span>
-              <div className="nba-api-spinner"></div>
+            <div className="nba-api-loading-container" role="status">
+              <span>Generating chart… The service may take a moment to start.</span>
+              <div className="nba-api-spinner" aria-hidden="true"></div>
             </div>
           ) : (
-            <img src={imageSrc} alt="Visualization" className="nba-api-placeholder-image" />
+            <img src={imageSrc} alt={chartLabel} className="nba-api-placeholder-image" />
           )}
         </div>
-
-        <div className="nba-api-button-container">
-          <button
-            className="nba-api-submit-btn"
-            onClick={handleSubmit}
-            disabled={loading}
-          >
-            Submit
-          </button>
-          <button
-            className="nba-api-submit-btn"
-            onClick={() => navigate('/')}
-          >
-            Home
-          </button>
-        </div>
-      </div>
+      </main>
     </div>
   );
 };
