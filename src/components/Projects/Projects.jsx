@@ -28,7 +28,7 @@ const projectsData = [
     category: 'machine-learning',
     description:
       'Recommends songs from playlist signals, lyrics, and machine learning models.',
-    tags: ['Python', 'Flask', 'React', 'Docker', 'Tensorflow'],
+    tags: ['Python', 'Flask', 'React', 'Docker', 'TensorFlow'],
     images: [
       require('../../assets/Projects/SpotifyGenie/SpotifyGenie_1.png'),
       require('../../assets/Projects/SpotifyGenie/SpotifyGenie_2.png'),
@@ -70,8 +70,8 @@ const projectsData = [
   {
     title: 'NBA Stats API',
     category: 'data-science',
-    description: 'API and visualizer for NBA team statistics.',
-    tags: ['Python', 'API', 'Matplotlib', 'Render'],
+    description: 'Compare all 30 NBA teams with their opponents across two seasons. A nightly pipeline validates new box scores before the API turns them into charts.',
+    tags: ['Python', 'Flask', 'Matplotlib', 'GitHub Actions'],
     images: [
       require('../../assets/Projects/NBA API/nba_1.png'),
       require('../../assets/Projects/NBA API/nba_2.png'),
@@ -79,7 +79,7 @@ const projectsData = [
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/NBA-Statistics-Visualizer',
     demoLink: '/nba-api',
-    dates: { start: new Date(2024, 7), end: new Date(2024, 8) },
+    dates: { start: new Date(2024, 7), end: new Date(2026, 11) },
   },
   {
     title: 'NullPointerException',
@@ -106,7 +106,7 @@ const projectsData = [
       require('../../assets/Projects/Portfolio Homepage/Portfolio_3.png'),
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/Portfolio-Homepage',
-    demoLink: 'https://www.stevenegg.com',
+    demoLink: 'https://stevenegg.com/',
     dates: { start: new Date(2024, 7), end: 'Present' },
   },
   {
