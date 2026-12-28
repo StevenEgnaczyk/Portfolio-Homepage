@@ -65,7 +65,7 @@ test('lets the carousel recover from broken images and supports arrow keys', () 
   expect(within(carousel).getByText('3 / 3')).toBeInTheDocument()
 })
 
-test('keeps Daily Conquest first with a public play link and no source link', () => {
+test('keeps Daily Conquest first with a public play link and portfolio repository', () => {
   resizeTo(390)
   render(<Projects />)
   const card = screen.getAllByRole('article')[0]
@@ -73,10 +73,23 @@ test('keeps Daily Conquest first with a public play link and no source link', ()
   expect(within(card).getByRole('link', { name: 'Play today’s battle' })).toHaveAttribute(
     'href', 'https://aurora-daily-battle-15.chippernova10.chatgpt.site/'
   )
+  expect(screen.getByRole('heading', { name: 'Side Projects' })).toBeInTheDocument()
+  expect(within(card).getByRole('link', { name: 'Portfolio GitHub' })).toHaveAttribute(
+    'href', 'https://github.com/StevenEgnaczyk/Portfolio-Homepage'
+  )
   expect(within(card).queryByRole('link', { name: 'GitHub' })).not.toBeInTheDocument()
-  expect(within(card).getByRole('img')).toHaveAttribute('alt', expect.stringContaining('Aurora battlefield'))
+  expect(within(card).getByRole('img')).toHaveAttribute('alt', expect.stringContaining('Greenleaf battle'))
   fireEvent.click(within(card).getByRole('button', { name: 'Next image' }))
-  expect(within(card).getByRole('img')).toHaveAttribute('alt', expect.stringContaining('Blue tiles'))
+  expect(within(card).getByRole('img')).toHaveAttribute('alt', expect.stringContaining('three banners'))
   fireEvent.click(screen.getByRole('button', { name: 'Software' }))
   expect(screen.getByRole('heading', { name: 'Daily Conquest' })).toBeInTheDocument()
+})
+
+test('shows completion dates for Infinigrams and DataBaseD', () => {
+  resizeTo(1280)
+  render(<Projects />)
+  for (const [name, dates] of [['Infinigrams', 'Feb 2025 – Dec 2026'], ['DataBaseD', 'Oct 2024 – Feb 2025']]) {
+    const card = screen.getByRole('heading', { name }).closest('article')
+    expect(within(card).getByText(dates)).toBeInTheDocument()
+  }
 })

@@ -14,11 +14,12 @@ const projectsData = [
       require('../../assets/Projects/DailyConquest/aim.jpg'),
     ],
     imageDescriptions: [
-      'Two teams line up on opposite sides of the Aurora battlefield.',
-      'Blue tiles show where Gastly can move on the Aurora battlefield.',
-      'Gastly aims an attack using directional arrows and a highlighted target tile.',
+      'Daily Conquest team preview for the Greenleaf battle.',
+      'Two teams face off across the three banners on Greenleaf.',
+      'Wigglytuff selected with movement tiles and Hyper Voice details.',
     ],
-    githubLink: '',
+    githubLink: 'https://github.com/StevenEgnaczyk/Portfolio-Homepage',
+    githubLabel: 'Portfolio GitHub',
     demoLink: 'https://aurora-daily-battle-15.chippernova10.chatgpt.site/',
     demoLabel: 'Play today’s battle',
     dates: { start: new Date(2026, 11), end: 'Present' },
@@ -33,6 +34,11 @@ const projectsData = [
       require('../../assets/Projects/SpotifyGenie/SpotifyGenie_1.png'),
       require('../../assets/Projects/SpotifyGenie/SpotifyGenie_2.png'),
       require('../../assets/Projects/SpotifyGenie/SpotifyGenie_3.png'),
+    ],
+    imageDescriptions: [
+      'Spotify Genie sign-in screen.',
+      'Playlist selection with album covers.',
+      'Track recommendations with audio previews.',
     ],
     githubLink: 'https://github.com/LukeAMcSherry/CSE5914-SpotifyGroup',
     demoLink: '',
@@ -49,6 +55,12 @@ const projectsData = [
       require('../../assets/Projects/SortingAlgorithmVisualizer/SortingAlgorithmVisualizer_3.png'),
       require('../../assets/Projects/SortingAlgorithmVisualizer/SortingAlgorithmVisualizer_4.png'),
     ],
+    imageDescriptions: [
+      'Unsorted array shown as colored bars.',
+      'Partially sorted runs of color.',
+      'Sorted array forming a continuous spectrum.',
+      'Console controls for choosing a sorting algorithm.',
+    ],
     githubLink: 'https://github.com/StevenEgnaczyk/Sorting-Algorithm-Visualizer',
     demoLink: '',
     dates: { start: new Date(2019, 11), end: new Date(2020, 5) },
@@ -63,6 +75,11 @@ const projectsData = [
       require('../../assets/Projects/LegendOfZelda/LOZ_2.png'),
       require('../../assets/Projects/LegendOfZelda/LOZ_1.png'),
     ],
+    imageDescriptions: [
+      'Dungeon title screen.',
+      'Dungeon room with the inventory and life meter visible.',
+      'Link facing enemies in a tiled dungeon room.',
+    ],
     githubLink: 'https://github.com/StevenEgnaczyk/Legend-of-Zelda-Game',
     demoLink: '',
     dates: { start: new Date(2022, 8), end: new Date(2022, 11) },
@@ -73,9 +90,14 @@ const projectsData = [
     description: 'Compare all 30 NBA teams with their opponents across two seasons. A nightly pipeline validates new box scores before the API turns them into charts.',
     tags: ['Python', 'Flask', 'Matplotlib', 'GitHub Actions'],
     images: [
-      require('../../assets/Projects/NBA API/nba_1.png'),
-      require('../../assets/Projects/NBA API/nba_2.png'),
-      require('../../assets/Projects/NBA API/nba_3.png'),
+      require('../../assets/Projects/NBA API/nba_1.jpg'),
+      require('../../assets/Projects/NBA API/nba_2.jpg'),
+      require('../../assets/Projects/NBA API/nba_3.jpg'),
+    ],
+    imageDescriptions: [
+      'Boston Celtics points against opponent points in 2026–27.',
+      'Cleveland assists against opponent turnovers in 2025–26.',
+      'Dallas rebounds against opponent points in 2026–27.',
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/NBA-Statistics-Visualizer',
     demoLink: '/nba-api',
@@ -87,12 +109,18 @@ const projectsData = [
     description: 'Educational CS YouTube channel with general-purpose lectures.',
     tags: ['YouTube'],
     images: [
-      require('../../assets/Projects/NullPointerException/NullPointerException_1.png'),
-      require('../../assets/Projects/NullPointerException/NullPointerException_2.png'),
-      require('../../assets/Projects/NullPointerException/NullPointerException_3.png'),
+      require('../../assets/Projects/NullPointerException/NullPointerException_1.jpg'),
+      require('../../assets/Projects/NullPointerException/NullPointerException_2.jpg'),
+      require('../../assets/Projects/NullPointerException/NullPointerException_3.jpg'),
+    ],
+    imageDescriptions: [
+      'NullPointer Exception channel and introduction to programming trailer.',
+      'Computer science tutorials on the Videos tab.',
+      'Playlists organized by programming topic.',
     ],
     githubLink: '',
     demoLink: 'https://www.youtube.com/channel/UCmWDlvMYYEbW42B8JyxFBcA',
+    demoLabel: 'YouTube channel',
     dates: { start: new Date(2019, 5), end: new Date(2022, 5) },
   },
   {
@@ -101,9 +129,14 @@ const projectsData = [
     description: 'Personal site for projects, experience, and contact.',
     tags: ['React', 'Vercel'],
     images: [
-      require('../../assets/Projects/Portfolio Homepage/Portfolio_1.png'),
-      require('../../assets/Projects/Portfolio Homepage/Portfolio_2.png'),
-      require('../../assets/Projects/Portfolio Homepage/Portfolio_3.png'),
+      require('../../assets/Projects/Portfolio Homepage/Portfolio_1.jpg'),
+      require('../../assets/Projects/Portfolio Homepage/Portfolio_2.jpg'),
+      require('../../assets/Projects/Portfolio Homepage/Portfolio_3.jpg'),
+    ],
+    imageDescriptions: [
+      'Portfolio introduction with contact links and illuminated ships.',
+      'About section with education and areas of focus.',
+      'Experience timeline with the Insurify role expanded.',
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/Portfolio-Homepage',
     demoLink: 'https://stevenegg.com/',
@@ -119,9 +152,14 @@ const projectsData = [
       require('../../assets/Projects/Databased/Databased_2.png'),
       require('../../assets/Projects/Databased/Databased_3.png'),
     ],
+    imageDescriptions: [
+      'Search filters and a list of course files.',
+      'Admin dashboard for reviewing users and managing tags.',
+      'Document upload with a PDF preview and course tags.',
+    ],
     githubLink: 'https://github.com/StevenEgnaczyk/DatabaseD',
     demoLink: '',
-    dates: { start: new Date(2024, 9), end: 'Present' },
+    dates: { start: new Date(2024, 9), end: new Date(2025, 1) },
   },
   {
     title: 'LockedIn',
@@ -129,9 +167,14 @@ const projectsData = [
     description: '3D LinkedIn network explorer built with react-force-graph.',
     tags: ['React', 'Firestore', 'Firebase', 'Hackathon'],
     images: [
-      require('../../assets/Projects/LockedIn/LockedIn-1.png'),
-      require('../../assets/Projects/LockedIn/LockedIn-2.png'),
-      require('../../assets/Projects/LockedIn/LockedIn-3.png'),
+      require('../../assets/Projects/LockedIn/LockedIn-1.jpg'),
+      require('../../assets/Projects/LockedIn/LockedIn-2.jpg'),
+      require('../../assets/Projects/LockedIn/LockedIn-3.jpg'),
+    ],
+    imageDescriptions: [
+      'Clusters of connections in the interactive 3D network.',
+      'Profile search results beside the network graph.',
+      'Example profile showing a job title and connection date.',
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/LockedIn',
     demoLink: '/locked-in',
@@ -156,7 +199,7 @@ const projectsData = [
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/infinigrams',
     demoLink: 'https://stevenegnaczyk.github.io/infinigrams',
-    dates: { start: new Date(2025, 1), end: 'Present' },
+    dates: { start: new Date(2025, 1), end: new Date(2026, 11) },
   },
 ]
 
@@ -250,7 +293,7 @@ const Project = ({ project }) => {
         <div className="project__actions">
           {project.githubLink && (
             <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
-              GitHub
+              {project.githubLabel || 'GitHub'}
             </a>
           )}
           {project.demoLink && (
@@ -309,11 +352,7 @@ const Projects = () => {
   return (
     <section id="projects" className="projects-section">
       <div className="container">
-        <p className="section-label">projects</p>
-        <h2 className="section-heading">Selected work</h2>
-        <p className="section-lede">
-          Side projects I work on in my free time.
-        </p>
+        <h2 className="section-heading">Side Projects</h2>
 
         <div className="project-tabs" role="group" aria-label="Project categories">
           {categories.map((cat) => (
