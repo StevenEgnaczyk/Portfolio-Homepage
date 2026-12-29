@@ -25,6 +25,37 @@ const projectsData = [
     dates: { start: new Date(2026, 11), end: 'Present' },
   },
   {
+    title: 'Style Bot',
+    category: 'software-development',
+    description: 'Search a digital closet by color, brand, or clothing type. Plan a week of outfits using pieces you own, the weather, and the occasion.',
+    tags: ['JavaScript', 'Personalization', 'Outfit planning'],
+    images: [
+      require('../../assets/Projects/StyleBot/closet.jpg'),
+      require('../../assets/Projects/StyleBot/outfits.jpg'),
+    ],
+    imageDescriptions: [
+      'Style Bot closet with clothing photos and category filters.',
+      'An outfit suggestion for mild weather and a casual day.',
+    ],
+    dates: { start: new Date(2026, 11), end: 'Present' },
+  },
+  {
+    title: 'Family Tree',
+    category: 'software-development',
+    description: 'Explore generations of a family through an interactive tree and a timeline that connects life events to historical records.',
+    tags: ['JavaScript', 'Data visualization', 'Genealogy'],
+    previewNote: 'Private archive. These illustrations use entirely fictional people and records.',
+    images: [
+      require('../../assets/Projects/FamilyTree/tree.jpg'),
+      require('../../assets/Projects/FamilyTree/timeline.jpg'),
+    ],
+    imageDescriptions: [
+      'Fictional example of three generations connected in a family tree.',
+      'Fictional timeline with events linked to a register, album, and newspaper.',
+    ],
+    dates: { start: new Date(2026, 11), end: 'Present' },
+  },
+  {
     title: 'Spotify Genie',
     category: 'machine-learning',
     description:
@@ -101,7 +132,7 @@ const projectsData = [
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/NBA-Statistics-Visualizer',
     demoLink: '/nba-api',
-    dates: { start: new Date(2024, 7), end: new Date(2026, 11) },
+    dates: { start: new Date(2024, 7), end: new Date(2024, 8) },
   },
   {
     title: 'NullPointerException',
@@ -159,7 +190,7 @@ const projectsData = [
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/DatabaseD',
     demoLink: '',
-    dates: { start: new Date(2024, 9), end: new Date(2025, 1) },
+    dates: { start: new Date(2024, 9), end: new Date(2024, 10) },
   },
   {
     title: 'LockedIn',
@@ -199,7 +230,7 @@ const projectsData = [
     ],
     githubLink: 'https://github.com/StevenEgnaczyk/infinigrams',
     demoLink: 'https://stevenegnaczyk.github.io/infinigrams',
-    dates: { start: new Date(2025, 1), end: new Date(2026, 11) },
+    dates: { start: new Date(2025, 1), end: new Date(2025, 1) },
   },
 ]
 
@@ -312,24 +343,27 @@ const ProjectDialog = ({ project, onClose }) => {
               </span>
             ))}
           </div>
-          <div className="project__actions">
-            {project.githubLink && (
-              <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
-                {project.githubLabel || 'GitHub'}
-              </a>
-            )}
-            {project.demoLink && (
-              project.demoLink.startsWith('http') ? (
-                <a href={project.demoLink} target="_blank" rel="noopener noreferrer">
-                  {project.demoLabel || 'Live demo'}
+          {project.previewNote && <p className="project__description">{project.previewNote}</p>}
+          {(project.githubLink || project.demoLink) && (
+            <div className="project__actions">
+              {project.githubLink && (
+                <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
+                  {project.githubLabel || 'GitHub'}
                 </a>
-              ) : (
-                <a href={project.demoLink}>
-                  {project.demoLabel || 'Live demo'}
-                </a>
-              )
-            )}
-          </div>
+              )}
+              {project.demoLink && (
+                project.demoLink.startsWith('http') ? (
+                  <a href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                    {project.demoLabel || 'Live demo'}
+                  </a>
+                ) : (
+                  <a href={project.demoLink}>
+                    {project.demoLabel || 'Live demo'}
+                  </a>
+                )
+              )}
+            </div>
+          )}
         </div>
       </div>
     </dialog>
