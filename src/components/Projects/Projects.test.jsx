@@ -7,9 +7,9 @@ beforeAll(() => {
   HTMLDialogElement.prototype.close = function () { fireEvent(this, new Event('close')) }
 })
 
-test('shows all ten projects without paging and closes the detail view', () => {
+test('shows all twelve projects without paging and closes the detail view', () => {
   render(<Projects />)
-  expect(screen.getAllByRole('article')).toHaveLength(10)
+  expect(screen.getAllByRole('article')).toHaveLength(12)
   fireEvent.click(screen.getByRole('button', { name: 'LockedIn' }))
   expect(screen.getByRole('dialog', { name: 'LockedIn' })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: /Close/ }))
@@ -71,10 +71,22 @@ test('keeps Daily Conquest first with a public play link and portfolio repositor
   expect(screen.getByRole('heading', { name: 'Daily Conquest' })).toBeInTheDocument()
 })
 
-test('shows completion dates for Infinigrams and DataBaseD', () => {
+test('uses original project dates before maintenance', () => {
   render(<Projects />)
-  for (const [name, dates] of [['Infinigrams', 'Feb 2025 – Dec 2026'], ['DataBaseD', 'Oct 2024 – Feb 2025']]) {
+  for (const [name, dates] of [['Infinigrams', 'Feb 2025'], ['DataBaseD', 'Oct 2024 – Nov 2024'], ['NBA Stats API', 'Aug 2024 – Sep 2024']]) {
     const card = screen.getByRole('heading', { name }).closest('article')
     expect(within(card).getByText(dates)).toBeInTheDocument()
   }
+})
+
+test.each(['Family Tree', 'Style Bot'])('%s keeps private data and links out of the gallery', (name) => {
+  render(<Projects />)
+  fireEvent.click(screen.getByRole('button', { name }))
+  const panel = within(screen.getByRole('dialog', { name }))
+  expect(panel.queryByRole('link')).not.toBeInTheDocument()
+  for (let i = 0; i < 2; i++) {
+    if (name === 'Family Tree') expect(panel.getByRole('img')).toHaveAccessibleName(/fictional/i)
+    fireEvent.click(panel.getByRole('button', { name: 'Next image' }))
+  }
+  expect(panel.getByText('1 / 2')).toBeInTheDocument()
 })
