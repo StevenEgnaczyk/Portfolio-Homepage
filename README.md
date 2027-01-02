@@ -1,76 +1,35 @@
-This portfolio homepage was bootstrapped from Thaksila-Bandara's Home-Page Portfolio - modified to fit my personal needs.
+# Steven Egnaczyk · Portfolio
 
-A link to his original repository is linked below:
+[Visit stevenegg.com](https://stevenegg.com/) · [Browse side projects](https://stevenegg.com/#projects) · [LinkedIn](https://www.linkedin.com/in/steven-egnaczyk-949a71208/)
 
-https://github.com/Thakshila-Bandara/my-portfolio
+I work on insurance products at Insurify. This site traces my path from software engineering and machine learning to product management, alongside the games and data tools I build outside work.
 
-# Getting Started with Create React App
+[![Portfolio introduction with contact links and illuminated ships](src/assets/Projects/Portfolio%20Homepage/Portfolio_1.jpg)](https://stevenegg.com/)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Try two projects
 
-## Available Scripts
+| [Daily Conquest](https://aurora-daily-battle-15.chippernova10.chatgpt.site/) | [Infinigrams](https://stevenegnaczyk.github.io/infinigrams/) |
+| --- | --- |
+| ![Two teams facing off on Greenleaf](src/assets/Projects/DailyConquest/move.jpg) | ![A photograph beside its nonogram preview](src/assets/Projects/Infinigrams/Infinigrams_3.png) |
+| Play the same 6v6 battle as everyone else today, then [inspect the tactics engine](https://github.com/StevenEgnaczyk/daily-conquest-engine). | Turn a photo into a logic puzzle or share a seeded board with a friend. [Explore the code](https://github.com/StevenEgnaczyk/infinigrams). |
 
-In the project directory, you can run:
+## Inside the site
 
-### `npm start`
+- **[Project gallery](src/components/Projects/Projects.jsx)** — Filter by category and open a project without losing your place. The detail dialog supports arrow keys and announces the current screenshot to screen readers.
+- **[Animated harbor](src/components/background/ShipsBackground.jsx)** — A canvas renders the ships and night sky. Visitors can pause the animation, and it starts paused when the browser requests reduced motion.
+- **[Gallery tests](src/components/Projects/Projects.test.jsx)** — React Testing Library checks filtering, dialog behavior and project dates so maintenance updates don't make older work look newly launched.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run locally
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Use Node.js 22 and npm from the repository root.
 
-### `npm test`
+```sh
+npm ci
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Open [localhost:3000](http://localhost:3000). Run `npm test -- --watchAll=false` for a single test pass or `npm run build` to generate the production site in `build/`.
 
-### `npm run build`
+## Credits
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+I adapted [Thakshila Bandara’s portfolio](https://github.com/Thakshila-Bandara/my-portfolio) for my site. The React app uses [Create React App](https://github.com/facebook/create-react-app).
